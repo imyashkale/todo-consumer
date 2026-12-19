@@ -1,0 +1,5 @@
+# The consumer lives in its own namespace; the kafka namespace holds Kafka components only.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: consumer

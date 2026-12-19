@@ -1,0 +1,36 @@
+# Runs the consumer continuously: reads todo events from the test topic as group todo-consumer.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: todo-consumer
+  namespace: consumer
+  labels:
+    app: todo-consumer
+spec:
+  replicas: 1 # replicas share the topic's partitions via the consumer group (extra ones beyond the partition count sit idle)
+  selector:
+    matchLabels:
+      app: todo-consumer
+  template:
+    metadata:
+      labels:
+        app: todo-consumer
+    spec:
+      terminationGracePeriodSeconds: 30
+      containers:
+        - name: todo-consumer
+          image: todo-consumer:latest
+          imagePullPolicy: Never # image is loaded straight into minikube
+          env:
+            - name: KAFKA_BROKERS
+              value: my-cluster-kafka-bootstrap.kafka.svc:9092
+            - name: KAFKA_TOPIC
+              value: test
+            - name: KAFKA_GROUP
+              value: todo-consumer
+          resources:
+            requests:
+              cpu: 10m
+              memory: 16Mi
+            limits:
+              memory: 64Mi
