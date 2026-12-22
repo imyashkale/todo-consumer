@@ -1,4 +1,4 @@
-# Runs the consumer continuously: reads todo events from the test topic as group todo-consumer.
+# Runs the consumer continuously: reads todo events from the todo topic as group todo-consumer.
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -23,9 +23,9 @@ spec:
           imagePullPolicy: Never # image is loaded straight into minikube
           env:
             - name: KAFKA_BROKERS
-              value: my-cluster-kafka-bootstrap.kafka.svc:9092
+              value: cluster-kafka-bootstrap.kafka.svc:9092
             - name: KAFKA_TOPIC
-              value: test
+              value: todo
             - name: KAFKA_GROUP
               value: todo-consumer
           resources:

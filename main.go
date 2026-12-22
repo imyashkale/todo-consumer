@@ -10,8 +10,8 @@
 //
 // Configuration (environment variables):
 //
-//	KAFKA_BROKERS  comma-separated seed brokers (default: my-cluster-kafka-bootstrap.kafka.svc:9092)
-//	KAFKA_TOPIC    topic to read from           (default: test)
+//	KAFKA_BROKERS  comma-separated seed brokers (default: cluster-kafka-bootstrap.kafka.svc:9092)
+//	KAFKA_TOPIC    topic to read from           (default: todo)
 //	KAFKA_GROUP    consumer group id            (default: todo-consumer)
 package main
 
@@ -75,8 +75,8 @@ func handle(rec *kgo.Record) {
 
 func main() {
 	// Read configuration. The defaults point at the in-cluster Strimzi bootstrap service.
-	brokers := strings.Split(getenv("KAFKA_BROKERS", "my-cluster-kafka-bootstrap.kafka.svc:9092"), ",")
-	topic := getenv("KAFKA_TOPIC", "test")
+	brokers := strings.Split(getenv("KAFKA_BROKERS", "cluster-kafka-bootstrap.kafka.svc:9092"), ",")
+	topic := getenv("KAFKA_TOPIC", "todo")
 	group := getenv("KAFKA_GROUP", "todo-consumer")
 
 	// ctx is cancelled when Kubernetes stops the pod (SIGTERM) or on Ctrl+C,
